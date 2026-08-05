@@ -6,10 +6,7 @@ Sistema de gestão de cobranças, lembretes por e-mail e links de WhatsApp, migr
 
 1. Ajuste o MySQL em `.env` (`DB_DATABASE=cobravia` é o padrão local).
 2. Execute `php artisan migrate --force`.
-3. Para importar o sistema anterior, execute uma única vez `php artisan cobravia:import-legacy`.
-4. Sirva localmente com `php artisan serve`.
-
-O SQLite original e o projeto Next.js estão em `legacy-nextjs/` apenas como referência de migração.
+3. Sirva localmente com `php artisan serve`.
 
 ## E-mail e lembretes
 

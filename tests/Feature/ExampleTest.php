@@ -16,6 +16,16 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertOk()
+            ->assertSee('data-modal-open="client-modal"', false)
+            ->assertSee('data-modal-open="charge-modal"', false)
+            ->assertSee('action="http://localhost/clientes"', false)
+            ->assertSee('action="http://localhost/cobrancas"', false)
+            ->assertSee('data-mask="phone"', false)
+            ->assertSee('data-mask="document"', false)
+            ->assertSee('data-mask-target="client-phone"', false)
+            ->assertSee("value.replace(/\\D/g, '')", false)
+            ->assertSee('data-currency-input', false)
+            ->assertSee('data-currency-value', false);
     }
 }

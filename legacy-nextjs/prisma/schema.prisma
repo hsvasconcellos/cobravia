@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Client {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  document  String?
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  charges   Charge[]
+}
+
+model Charge {
+  id                 String            @id @default(cuid())
+  clientId           String
+  client             Client            @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  description        String
+  amount             Float
+  dueDate            DateTime
+  pixKey             String?
+  status             String            @default("PENDING") // PENDING, PAID, OVERDUE, CANCELED
+  reminderDaysBefore Int               @default(3)
+  remindOnDueDate    Boolean           @default(true)
+  reminderDaysAfter  Int               @default(3)
+  paidAt             DateTime?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  logs               NotificationLog[]
+}
+
+model EmailSetting {
+  id            String   @id @default("default")
+  provider      String   @default("smtp") // smtp | resend
+  senderName    String   @default("Cobravia")
+  senderEmail   String   @default("cobrancas@cobravia.com")
+  smtpHost      String?
+  smtpPort      Int?     @default(587)
+  smtpUser      String?
+  smtpPass      String?
+  smtpSecure    Boolean  @default(false)
+  resendApiKey  String?
+  subjectBefore String   @default("Lembrete: Sua cobrança vence em breve - {descricao}")
+  subjectDue    String   @default("Aviso: Sua cobrança vence HOJE - {descricao}")
+  subjectAfter  String   @default("Cobrança em atraso: {descricao}")
+  templateHtml  String?
+  updatedAt     DateTime @updatedAt
+}
+
+model NotificationLog {
+  id             String   @id @default(cuid())
+  chargeId       String?
+  charge         Charge?  @relation(fields: [chargeId], references: [id], onDelete: Cascade)
+  recipientEmail String
+  recipientName  String
+  subject        String
+  triggerType    String   // BEFORE_DUE | ON_DUE | AFTER_DUE | MANUAL
+  status         String   // SENT | FAILED
+  errorMessage   String?
+  sentAt         DateTime @default(now())
+}

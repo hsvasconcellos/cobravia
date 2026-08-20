@@ -1,0 +1,87 @@
+name: cobravia-docker
+
+x-app: &app
+  image: cobravia-app:local
+  build:
+    context: .
+    target: app
+  env_file:
+    - path: .env.docker
+      required: false
+  volumes:
+    - app_storage:/var/www/html/storage
+
+services:
+  setup:
+    image: cobravia-app:local
+    build:
+      context: .
+      target: app
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    entrypoint: ["sh", "/var/www/html/docker/setup.sh"]
+    profiles: ["setup"]
+  mysql:
+    image: mysql:8.4
+    env_file:
+      - path: .env.docker
+        required: false
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --protocol=tcp -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+    restart: unless-stopped
+  migrate:
+    <<: *app
+    command: ["php", "artisan", "migrate", "--force"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: "no"
+  app:
+    <<: *app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  web:
+    image: cobravia-web:local
+    build:
+      context: .
+      target: web
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      app:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost/up"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+  scheduler:
+    <<: *app
+    command: ["php", "artisan", "schedule:work"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  test:
+    image: cobravia-test:local
+    build:
+      context: .
+      target: test
+    environment:
+      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+    command: ["php", "artisan", "test"]
+    profiles: ["test"]
+
+volumes:
+  app_storage:
+  mysql_data:

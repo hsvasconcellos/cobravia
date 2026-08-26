@@ -13,9 +13,11 @@
             <label>Vencimento<input name="due_date" type="date" required></label>
             <label>Chave PIX<input name="pix_key" placeholder="CPF, e-mail ou chave aleatória"></label>
             <label>Status<select name="status"><option value="PENDING">Pendente</option><option value="PAID">Pago</option><option value="CANCELED">Cancelado</option></select></label>
-            <label>Dias antes<input name="reminder_days_before" type="number" min="0" value="3"></label>
-            <label class="check"><input name="remind_on_due_date" type="checkbox" value="1" checked> Lembrar no vencimento</label>
-            <label>Dias depois<input name="reminder_days_after" type="number" min="0" value="3"></label>
+            <div class="reminder-fields field-full">
+                <label>Dias antes<input name="reminder_days_before" type="number" min="0" value="3"><small>dias antes</small></label>
+                <label class="check"><input name="remind_on_due_date" type="checkbox" value="1" checked> Lembrar no vencimento</label>
+                <label>Dias depois<input name="reminder_days_after" type="number" min="0" value="3"><small>dias após</small></label>
+            </div>
             <button class="button">Salvar cobrança</button>
         </form>
     </section>

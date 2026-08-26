@@ -1,0 +1,153 @@
+.reminder-fields {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    align-items: end;
+}
+
+body {
+    font-family: Manrope, Arial, sans-serif;
+}
+
+/* Keep field labels distinct without making typed values look bold. */
+.labeled-form > label,
+.field label,
+.reminder-fields > label:not(.check) {
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    font-weight: 500;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-weight: 400;
+}
+
+.reminder-fields > label:not(.check) {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+    color: #425166;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.reminder-fields > label small {
+    color: #718096;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.reminder-fields .check {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    white-space: normal;
+}
+
+/* Modal hierarchy */
+.modal-panel {
+    padding: 0;
+    overflow: hidden auto;
+    border: 1px solid #d9e2ec;
+}
+
+.modal-head {
+    align-items: flex-start;
+    margin: 0;
+    padding: 28px 32px 24px;
+    border-bottom: 1px solid #dbe5ee;
+    background: linear-gradient(135deg, #f6fafc 0%, #edf6f7 100%);
+}
+
+.modal-head h2 {
+    margin: 0 0 6px;
+    color: #102a43;
+    font-size: 23px;
+    letter-spacing: -.02em;
+}
+
+.modal-head p {
+    max-width: 620px;
+    margin: 0;
+    color: #60758d;
+}
+
+.modal-close {
+    flex: 0 0 auto;
+    border: 1px solid #e0e8ef;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(16, 42, 67, .06);
+}
+
+.modal-form {
+    gap: 16px;
+    padding: 28px 32px 0;
+}
+
+.modal-form .field {
+    padding: 14px;
+    border: 1px solid #e1e8ee;
+    border-radius: 12px;
+    background: #fbfcfd;
+}
+
+.modal-form .field label {
+    color: #344b63;
+    letter-spacing: .01em;
+}
+
+.modal-form .field input,
+.modal-form .field select,
+.modal-form .field textarea {
+    background: #fff;
+    border-color: #ccd8e5;
+}
+
+.modal-form .reminder-fields {
+    padding: 18px;
+    border-color: #d7e4e8;
+    background: #f5faf9;
+}
+
+.modal-form .reminder-fields .field {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.modal-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin: 8px -32px 0;
+    padding: 20px 32px;
+    border-top: 1px solid #dbe5ee;
+    background: rgba(248, 250, 252, .97);
+    box-shadow: 0 -8px 18px rgba(16, 42, 67, .03);
+}
+
+@media (max-width: 640px) {
+    .modal-head,
+    .modal-form {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .modal-head {
+        padding-top: 22px;
+        padding-bottom: 19px;
+    }
+
+    .modal-head h2 {
+        font-size: 20px;
+    }
+
+    .modal-actions {
+        margin-right: -20px;
+        margin-left: -20px;
+        padding: 16px 20px;
+    }
+}

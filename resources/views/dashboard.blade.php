@@ -2,8 +2,8 @@
     <header>
         <div><h1>Visão Geral de Cobranças</h1><p>Gerencie clientes, vencimentos e automação de lembretes.</p></div>
         <div class="actions">
-            <button class="button light" type="button" data-modal-open="client-modal">+ Novo cliente</button>
-            <button class="button" type="button" data-modal-open="charge-modal">+ Nova cobrança</button>
+            <button class="button light" type="button" data-modal-open="client-modal"><i data-lucide="user-plus" aria-hidden="true"></i>Novo cliente</button>
+            <button class="button" type="button" data-modal-open="charge-modal"><i data-lucide="plus" aria-hidden="true"></i>Nova cobrança</button>
         </div>
     </header>
 

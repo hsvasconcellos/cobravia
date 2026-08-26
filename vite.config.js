@@ -9,8 +9,8 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/css/cobravia.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
+                bunny('Manrope', {
+                    weights: [400, 500, 600, 700],
                 }),
             ],
         }),
@@ -20,8 +20,11 @@ export default defineConfig({
         host: '0.0.0.0',
         hmr: {
             host: 'localhost',
+            clientPort: 5173,
         },
         watch: {
+            usePolling: true,
+            interval: 300,
             ignored: ['**/storage/framework/views/**'],
         },
     },

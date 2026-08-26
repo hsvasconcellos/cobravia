@@ -47,7 +47,7 @@
                     <form method="post" action="{{ route('clients.destroy',$client) }}" onsubmit="return confirm('Excluir cliente e suas cobranças?')">@csrf @method('delete')<button class="link danger">Excluir cliente</button></form>
                 </article>
             @empty
-                <div class="empty-state"><span aria-hidden="true">♙</span><h3>{{ $search ? 'Nenhum cliente encontrado' : 'Nenhum cliente cadastrado' }}</h3><p>{{ $search ? 'Tente outro nome ou e-mail, ou limpe a busca.' : 'Cadastre seu primeiro cliente para começar a criar cobranças.' }}</p><a class="button" href="{{ $search ? route('clients.index') : '#novo' }}">{{ $search ? 'Limpar busca' : 'Cadastrar cliente' }}</a></div>
+                <div class="empty-state"><span aria-hidden="true"><i data-lucide="users-round"></i></span><h3>{{ $search ? 'Nenhum cliente encontrado' : 'Nenhum cliente cadastrado' }}</h3><p>{{ $search ? 'Tente outro nome ou e-mail, ou limpe a busca.' : 'Cadastre seu primeiro cliente para começar a criar cobranças.' }}</p><a class="button" href="{{ $search ? route('clients.index') : '#novo' }}">{{ $search ? 'Limpar busca' : 'Cadastrar cliente' }}</a></div>
             @endforelse
         </div>
     </section>

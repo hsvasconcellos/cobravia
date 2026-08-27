@@ -1,5 +1,5 @@
 <x-layouts.app title="Cobravia | Configurações">
-    <header><div><h1>Configurações de E-mail</h1><p>Configure SMTP ou Resend e personalize os lembretes.</p></div></header>
+    <header><div><h1>Configurações</h1><p>Configure pagamentos, envio de e-mails e lembretes.</p></div></header>
     <form method="post" action="{{ route('settings.update') }}" class="settings">
         @csrf @method('put')
         <section class="card"><h2>Provedor e remetente</h2>
@@ -13,6 +13,12 @@
                 <label>Senha SMTP<input type="password" name="smtp_pass" placeholder="Deixe em branco para manter"></label>
                 <label class="check"><input type="checkbox" name="smtp_secure" value="1" @checked($setting->smtp_secure)> Usar TLS</label>
                 <label>Chave Resend<input type="password" name="resend_api_key" placeholder="Deixe em branco para manter"></label>
+            </div>
+        </section>
+        <section class="card"><h2>Pagamentos</h2>
+            <div class="form-stack labeled-form">
+                <p>Informe a chave PIX que receberá os pagamentos. Ela será exibida nos e-mails e mensagens de WhatsApp das cobranças.</p>
+                <label>Chave PIX para recebimento<input name="pix_key" value="{{ old('pix_key',$setting->pix_key) }}" placeholder="CPF, CNPJ, e-mail, telefone ou chave aleatória"></label>
             </div>
         </section>
         <section class="card"><h2>Assuntos e modelo HTML</h2>

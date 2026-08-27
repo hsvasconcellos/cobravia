@@ -47,6 +47,222 @@ textarea::placeholder {
     white-space: normal;
 }
 
+/* Client list */
+.clients-list-head,
+.charges-list-head {
+    align-items: center;
+}
+
+.clients-list-head .search-form,
+.charges-list-head .search-form {
+    flex-wrap: nowrap;
+}
+
+.clients-list-head .search-form input,
+.charges-list-head .search-form input {
+    flex: 0 1 300px;
+    width: 300px;
+}
+
+.search-form.is-searching {
+    opacity: .7;
+}
+
+.search-form.is-searching input {
+    cursor: progress;
+}
+
+.row-actions button,
+.row-actions a {
+    min-width: 36px;
+    height: 36px;
+    padding: 7px;
+    font-size: 16px;
+}
+
+.row-actions svg,
+.row-actions .whatsapp-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.client-list-card.is-empty .empty-state,
+.charge-list-card.is-empty .empty-state {
+    width: min(100%, 560px);
+    margin: 0;
+    padding: 32px 24px;
+    border: 0;
+    background: transparent;
+}
+
+.client-list-card.is-empty,
+.charge-list-card.is-empty {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 360px;
+}
+
+.client-list-card.is-empty .clients-list-head,
+.charge-list-card.is-empty .charges-list-head {
+    margin-bottom: 0;
+}
+
+.client-list-card.is-empty .client-grid,
+.charge-list-card.is-empty > [data-search-results] {
+    display: grid;
+    grid-template-columns: 1fr;
+    place-items: center;
+    min-height: 0;
+}
+
+.charge-list-card.is-empty > [data-search-results] .empty-state {
+    justify-self: center;
+    align-self: stretch;
+}
+
+.client-list-card.is-empty .empty-state > span,
+.charge-list-card.is-empty .empty-state > span {
+    width: 42px;
+    height: 42px;
+}
+
+#novo.is-highlighted {
+    border-color: #36aaa0;
+    box-shadow: 0 0 0 4px #c9f1ed, var(--shadow);
+    animation: client-create-highlight 2.2s ease-out;
+}
+
+@keyframes client-create-highlight {
+    0%, 35% { border-color: #36aaa0; box-shadow: 0 0 0 6px #c9f1ed, var(--shadow); }
+    100% { border-color: var(--line); box-shadow: var(--shadow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #novo.is-highlighted {
+        animation: none;
+    }
+}
+
+/* Inline charge form */
+.charge-create-form .reminder-fields {
+    display: grid;
+    grid-template-columns: minmax(190px, .7fr) minmax(0, 1.8fr);
+    align-items: center;
+    gap: 22px;
+    padding: 18px;
+    border-color: #d7e4e8;
+    background: #f5faf9;
+}
+
+.reminder-copy {
+    display: grid;
+    gap: 3px;
+}
+
+.reminder-copy strong {
+    color: var(--navy);
+    font-size: 14px;
+}
+
+.reminder-copy span {
+    color: #60758d;
+    font-size: 12px;
+}
+
+.reminder-controls {
+    display: grid;
+    grid-template-columns: minmax(130px, 1fr) auto minmax(130px, 1fr);
+    align-items: end;
+    gap: 14px;
+}
+
+.reminder-controls > label:not(.check) {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+    color: #425166;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.reminder-controls small {
+    color: #718096;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.reminder-controls .check {
+    min-height: 44px;
+    padding: 0 4px 0 2px;
+    white-space: nowrap;
+}
+
+.reminder-controls .inline-reminder-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-self: center;
+    align-self: center;
+    gap: 8px;
+    min-width: max-content;
+}
+
+.reminder-controls .inline-reminder-toggle input {
+    margin: 0;
+}
+
+.charge-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+    .clients-list-head,
+    .charges-list-head {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .clients-list-head .search-form,
+    .charges-list-head .search-form {
+        width: 100%;
+    }
+
+    .charge-create-form .reminder-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .clients-list-head .search-form input,
+    .charges-list-head .search-form input {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+    .client-list-card.is-empty,
+    .charge-list-card.is-empty {
+        min-height: 300px;
+    }
+
+    .reminder-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .reminder-controls .check {
+        min-height: auto;
+        padding: 4px 0;
+    }
+
+    .reminder-controls .inline-reminder-toggle {
+        justify-self: start;
+    }
+
+    .charge-form-actions .button {
+        width: 100%;
+    }
+}
+
 /* Modal hierarchy */
 .modal-panel {
     padding: 0;
@@ -107,6 +323,9 @@ textarea::placeholder {
 }
 
 .modal-form .reminder-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
     padding: 18px;
     border-color: #d7e4e8;
     background: #f5faf9;
@@ -116,6 +335,20 @@ textarea::placeholder {
     padding: 0;
     border: 0;
     background: transparent;
+}
+
+.modal-form .modal-reminder-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-self: center;
+    align-self: center;
+    gap: 8px;
+    min-width: max-content;
+    white-space: nowrap;
+}
+
+.modal-form .modal-reminder-toggle input {
+    margin: 0;
 }
 
 .modal-actions {
@@ -149,5 +382,145 @@ textarea::placeholder {
         margin-right: -20px;
         margin-left: -20px;
         padding: 16px 20px;
+    }
+
+    .modal-form .reminder-fields {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+
+    .modal-form .modal-reminder-toggle {
+        justify-self: start;
+    }
+}
+
+/* Global feedback */
+.toast-region {
+    position: fixed;
+    z-index: 60;
+    top: 20px;
+    right: 20px;
+    display: grid;
+    gap: 10px;
+    width: min(400px, calc(100vw - 32px));
+}
+
+.toast {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 11px;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(16, 42, 67, .15);
+    animation: toast-in .22s ease-out;
+}
+
+.toast.is-leaving {
+    opacity: 0;
+    transform: translateX(12px);
+    transition: opacity .18s, transform .18s;
+}
+
+.toast-success {
+    border-color: #b8e5d0;
+    color: #08734c;
+}
+
+.toast-error {
+    border-color: #f0bdc8;
+    color: #b4233c;
+}
+
+.toast.flash.ok,
+.toast.flash.error {
+    background: #fff;
+}
+
+.toast > svg {
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+}
+
+.toast-close {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    font-size: 21px;
+    line-height: 1;
+}
+
+.toast-close:hover {
+    background: rgba(16, 42, 67, .07);
+}
+
+.confirmation-modal {
+    width: min(440px, 100%);
+    min-height: 0;
+    padding: 28px 32px 0;
+}
+
+.confirmation-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: #fff1f3;
+    color: var(--danger);
+}
+
+.confirmation-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.confirmation-modal h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 20px;
+}
+
+.confirmation-modal p {
+    margin: 8px 0 0;
+}
+
+.confirmation-modal .modal-actions {
+    margin-top: 24px;
+}
+
+.danger-button {
+    border-color: var(--danger);
+    background: var(--danger);
+}
+
+.danger-button:hover {
+    border-color: #a91d39;
+    background: #a91d39;
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 640px) {
+    .toast-region {
+        top: 12px;
+        right: 16px;
+        width: calc(100vw - 32px);
+    }
+
+    .confirmation-modal {
+        padding: 24px 20px 0;
     }
 }

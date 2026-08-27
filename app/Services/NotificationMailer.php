@@ -23,8 +23,8 @@ class NotificationMailer
             'MANUAL' => 'Lembrete de Cobrança: {descricao}',
             default => $settings->subject_due,
         };
-        $pix = $charge->pix_key ? '<div style="margin-top:20px;padding:14px;border:1px dashed #0d9488;border-radius:8px"><strong>Chave PIX para pagamento:</strong><br><code>'.e($charge->pix_key).'</code></div>' : '';
-        $values = ['nome_cliente' => $charge->client->name, 'descricao' => $charge->description, 'valor' => $this->templates->currency($charge->amount), 'data_vencimento' => $this->templates->date($charge->due_date), 'chave_pix' => $charge->pix_key ?? '', 'bloco_pix' => $pix, 'nome_empresa' => $settings->sender_name];
+        $pix = $settings->pix_key ? '<div style="margin-top:20px;padding:14px;border:1px dashed #0d9488;border-radius:8px"><strong>Chave PIX para pagamento:</strong><br><code>'.e($settings->pix_key).'</code></div>' : '';
+        $values = ['nome_cliente' => $charge->client->name, 'descricao' => $charge->description, 'valor' => $this->templates->currency($charge->amount), 'data_vencimento' => $this->templates->date($charge->due_date), 'chave_pix' => $settings->pix_key ?? '', 'bloco_pix' => $pix, 'nome_empresa' => $settings->sender_name];
         $subject = $this->templates->compile($subjectTemplate, $values);
         $html = $this->templates->compile($settings->template_html ?: TemplateCompiler::DEFAULT_TEMPLATE, $values);
 
